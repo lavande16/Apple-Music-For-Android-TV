@@ -88,6 +88,8 @@ android {
     packaging { resources.excludes += "META-INF/versions/9/OSGI-INF/MANIFEST.MF" }
     packaging {
         resources.excludes += setOf(
+            // OpenCC4J uses its own dictionaries, not nlp-common's word frequency data.
+            "nlp/word_freq_dict.txt",
             "org/bouncycastle/pqc/crypto/picnic/lowmcL1.bin.properties",
             "org/bouncycastle/pqc/crypto/picnic/lowmcL3.bin.properties",
             "org/bouncycastle/pqc/crypto/picnic/lowmcL5.bin.properties"
@@ -147,6 +149,8 @@ dependencies {
     implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
     implementation("com.squareup.moshi:moshi-kotlin:1.15.1")
     ksp("com.squareup.moshi:moshi-kotlin-codegen:1.15.1")
+
+    implementation("com.github.houbb:opencc4j:1.8.1")
 
     // Images
     implementation("io.coil-kt:coil-compose:2.7.0")
