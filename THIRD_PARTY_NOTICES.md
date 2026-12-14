@@ -33,6 +33,9 @@ apply to those components, not to the rest of this project.
   HTTP client, REST layer, and JSON parsing for the Android app.
 - **Coil** — Apache-2.0 — https://coil-kt.github.io/coil
   Image loading for artwork on the Android app.
+- **OpenCC4J** — Apache-2.0 — https://github.com/houbb/opencc4j
+  Offline Simplified and Traditional Chinese conversion for lyrics using
+  [OpenCC dictionaries](https://github.com/BYVoid/OpenCC).
 - **Hono** — MIT — https://hono.dev
   Web framework for the optional PC proxy server.
 - **@syncfm/applemusic-api** — MIT — https://github.com/syncfm/applemusic-api

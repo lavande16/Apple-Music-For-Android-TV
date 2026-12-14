@@ -6,3 +6,6 @@
 
 # Local FFmpeg jar has no bundled consumer rules; its JNI library resolves these names.
 -keep class androidx.media3.decoder.ffmpeg.** { *; }
+
+# OpenCC4J instantiates its dictionaries and segmenter via Instances.singleton.
+-keepclassmembers class com.github.houbb.opencc4j.** { public <init>(); }

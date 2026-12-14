@@ -1,5 +1,7 @@
 package com.applemusicktv.ui.screens
 
+import com.applemusicktv.i18n.AppLanguage
+import com.applemusicktv.i18n.LyricsScript
 import com.applemusicktv.i18n.tr
 import com.applemusicktv.R
 
@@ -556,7 +558,7 @@ internal fun DeveloperAccountSettings(hasBearer: Boolean, hasMUT: Boolean, onRef
 @Composable
 internal fun LanguageSettingsSection() {
     SettingsSection(tr(R.string.msg_310)) {
-        val choice = com.applemusicktv.i18n.AppLanguage.choice
+        val choice = AppLanguage.choice
         val choices = com.applemusicktv.i18n.LanguageChoice.entries
         val label = when (choice) {
             com.applemusicktv.i18n.LanguageChoice.System -> tr(R.string.msg_311)
@@ -564,10 +566,21 @@ internal fun LanguageSettingsSection() {
             com.applemusicktv.i18n.LanguageChoice.English -> "English"
         }
         fun changeLanguage(direction: Int) {
-            com.applemusicktv.i18n.AppLanguage.select(choices[(com.applemusicktv.i18n.AppLanguage.choice.ordinal + direction + choices.size) % choices.size])
+            AppLanguage.select(choices[(AppLanguage.choice.ordinal + direction + choices.size) % choices.size])
         }
         Stepper(tr(R.string.msg_313), label, tr(R.string.msg_314),
             { changeLanguage(-1) }, { changeLanguage(1) })
+        SettingDivider()
+        val scriptLabel = when (AppLanguage.lyricsScript) {
+            LyricsScript.Original -> tr(R.string.lyrics_original)
+            LyricsScript.Simplified -> tr(R.string.lyrics_simplified)
+            LyricsScript.Traditional -> tr(R.string.lyrics_traditional)
+        }
+        fun changeScript(direction: Int) {
+            AppLanguage.selectLyricsScript(AppLanguage.lyricsScript.step(direction))
+        }
+        Stepper(tr(R.string.lyrics_script), scriptLabel, tr(R.string.lyrics_script_hint),
+            { changeScript(-1) }, { changeScript(1) })
     }
 }
 

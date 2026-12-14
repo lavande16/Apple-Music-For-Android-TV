@@ -50,13 +50,13 @@ class V29LanguageUiTest {
         }
         compose.onNodeWithText("App Language").assertIsDisplayed()
         compose.onNodeWithText("English").assertIsDisplayed();save("language-settings-en")
-        compose.onNodeWithText("−").performClick()
+        compose.onAllNodesWithText("−").onFirst().performClick()
         compose.onNodeWithText("界面语言").assertIsDisplayed()
         assertEquals(LanguageChoice.Chinese,AppLanguage.choice);save("language-settings-zh")
-        compose.onNodeWithText("+").performClick()
+        compose.onAllNodesWithText("+").onFirst().performClick()
         compose.onNodeWithText("App Language").assertIsDisplayed()
         assertSame(activity,compose.activity)
-        compose.onNodeWithText("+").performClick()
+        compose.onAllNodesWithText("+").onFirst().performClick()
         compose.onNodeWithText("Follow System").assertIsDisplayed()
         assertEquals(LanguageChoice.System,AppLanguage.choice)
     }

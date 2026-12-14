@@ -23,6 +23,8 @@ object AppLanguage {
     private var systemLocale by mutableStateOf(Locale.getDefault())
     var choice by mutableStateOf(LanguageChoice.System)
         private set
+    var lyricsScript by mutableStateOf(LyricsScript.Original)
+        private set
     val code: String get() = resolve(choice, systemLocale)
     val locale: Locale get() = if (code == "zh") Locale.SIMPLIFIED_CHINESE else Locale.US
     private val _changes = MutableStateFlow(code)
@@ -38,8 +40,11 @@ object AppLanguage {
     @Synchronized fun initialize(appContext: Context) {
         context = appContext.applicationContext
         systemLocale = systemLocaleOf(appContext.resources.configuration)
-        val saved = appContext.getSharedPreferences("app_language", Context.MODE_PRIVATE).getString("choice", null)
+        val prefs = appContext.getSharedPreferences("app_language", Context.MODE_PRIVATE)
+        val saved = prefs.getString("choice", null)
         choice = LanguageChoice.entries.firstOrNull { it.name == saved } ?: LanguageChoice.System
+        val script = prefs.getString("lyrics_script", null)
+        lyricsScript = LyricsScript.entries.firstOrNull { it.name == script } ?: LyricsScript.Original
         resources.clear()
         _changes.value = code
     }
@@ -48,6 +53,11 @@ object AppLanguage {
         context?.getSharedPreferences("app_language", Context.MODE_PRIVATE)?.edit()?.putString("choice", value.name)?.apply()
         choice = value
         _changes.value = code
+    }
+
+    fun selectLyricsScript(value: LyricsScript) {
+        context?.getSharedPreferences("app_language", Context.MODE_PRIVATE)?.edit()?.putString("lyrics_script", value.name)?.apply()
+        lyricsScript = value
     }
 
     fun configurationChanged(configuration: Configuration) {

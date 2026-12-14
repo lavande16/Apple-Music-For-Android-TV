@@ -30,6 +30,17 @@ class AppLanguageTest {
         assertEquals("zh",AppLanguage.resolve(LanguageChoice.Chinese,Locale.US))
         assertEquals("en",AppLanguage.resolve(LanguageChoice.English,Locale.CHINA))
     }
+    @Test fun lyricsScriptDefaultsToOriginalAndSurvivesReinitialization() {
+        assertEquals(LyricsScript.Original, AppLanguage.lyricsScript)
+        AppLanguage.selectLyricsScript(LyricsScript.Simplified)
+        AppLanguage.select(LanguageChoice.English)
+        AppLanguage.initialize(context)
+        assertEquals(LyricsScript.Simplified, AppLanguage.lyricsScript)
+        context.getSharedPreferences("app_language", 0).edit().putString("lyrics_script", "unknown").apply()
+        AppLanguage.initialize(context)
+        assertEquals(LyricsScript.Original, AppLanguage.lyricsScript)
+    }
+
     @Test fun manualSelectionSurvivesInitializationAndFollowSystemRespondsToConfiguration() {
         AppLanguage.select(LanguageChoice.English)
         AppLanguage.initialize(context)

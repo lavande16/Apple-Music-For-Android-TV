@@ -1,6 +1,10 @@
 package com.applemusicktv.ui.screens
 
+import com.applemusicktv.i18n.AppLanguage
+import com.applemusicktv.i18n.LyricsScript
 import com.applemusicktv.i18n.tr
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import com.applemusicktv.R
 import com.applemusicktv.ui.wall.CachedWallCard
 import com.applemusicktv.ui.wall.WallKind
@@ -164,6 +168,7 @@ fun NowPlayingScreen(
     val playbackState by playerVm.state.collectAsState()
     val artworkCentered by playerVm.artworkCentered.collectAsState()
     val state = playbackState.stationPresentation()
+    val displayLyrics = rememberDisplayLyrics(state.lyrics, AppLanguage.lyricsScript)
     val fontState = com.applemusicktv.ui.theme.LocalAppFontState.current
     val song = state.currentSong
     val toggleCount by navVm.toggleQueue.collectAsState()
@@ -410,7 +415,7 @@ fun NowPlayingScreen(
         FadeThrough(fullScreenLyrics || albumWall, Modifier.fillMaxSize()) { displayedFullScreen ->
             if (displayedFullScreen) {
                 FullScreenLyrics(
-                    lyrics = state.lyrics, progressState = smoothProgress, offsetMs = state.avLyricsMs,
+                    lyrics = displayLyrics, progressState = smoothProgress, offsetMs = state.avLyricsMs,
                     song = state.currentSong ?: song, isPlaying = state.isPlaying, onSeek = { playerVm.player.seekTo(it) },
                     onPrev = playerVm::prev, onPlayPause = playerVm::togglePlayPause, onNext = playerVm::next,
                     lyricsScale = state.lyricsScale, chromeVisible = chromeVisible,
@@ -559,8 +564,8 @@ fun NowPlayingScreen(
                                     onMove = playerVm::moveQueueItem, leftFocus = playFocus,
                                 )
                                 else -> com.applemusicktv.ui.components.FontGatedLyrics(fontState, fontScale = state.lyricsScale) {
-                                if (panel == "lyrics") LyricsPanel(
-                                    lyrics = state.lyrics, progressState = smoothProgress, offsetMs = state.avLyricsMs,
+                                if (panel == "lyrics" && displayLyrics.isNotEmpty()) LyricsPanel(
+                                    lyrics = displayLyrics, progressState = smoothProgress, offsetMs = state.avLyricsMs,
                                     onSeek = { playerVm.player.seekTo(it) }, playFocus = playFocus,
                                     fontScale = state.lyricsScale,
                                 )
@@ -1521,6 +1526,18 @@ private fun DynamicBackground(artworkUrlTemplate: String?, songKey: String, beat
             drawRect(Color(0x22000000))
         })
     }
+}
+
+@Composable
+internal fun rememberDisplayLyrics(lines: List<LyricLine>, script: LyricsScript): List<LyricLine> {
+    if (script == LyricsScript.Original || lines.isEmpty()) return lines
+    // Never publish the source or the previous conversion while the new one is pending.
+    // Raw lyrics still determine layout and whether the no-lyrics notice is eligible.
+    var displayed by remember(lines, script) { mutableStateOf(emptyList<LyricLine>()) }
+    LaunchedEffect(lines, script) {
+        displayed = withContext(Dispatchers.Default) { script.convert(lines) }
+    }
+    return displayed
 }
 
 /** Secondary player chrome blends with the fluid backdrop rather than painting opaque grey. */

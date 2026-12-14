@@ -315,6 +315,11 @@
     <string name="msg_312" formatted="false">"简体中文"</string>
     <string name="msg_313" formatted="false">"App Language"</string>
     <string name="msg_314" formatted="false">"Use the system language automatically. Supports Chinese and English."</string>
+    <string name="lyrics_script">Chinese Lyrics</string>
+    <string name="lyrics_script_hint">Change how lyrics appear while keeping the original text and timing.</string>
+    <string name="lyrics_original">Original</string>
+    <string name="lyrics_simplified">Simplified</string>
+    <string name="lyrics_traditional">Traditional</string>
     <string name="msg_315" formatted="false">"For You"</string>
     <string name="msg_316" formatted="false">"Find Your Mood"</string>
     <string name="msg_317" formatted="false">"New"</string>
